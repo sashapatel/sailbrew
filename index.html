@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kumud Sampann</title>
+    <title>SAMPLE | Kumud Sampann</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Add this in your <head> before your own stylesheet -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -22,7 +20,6 @@
       <img src="images/sailbrew-logo.png" alt="Logo">
     </div>
 
-    <!-- Wrap links + WhatsApp in a right-side container -->
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#">Home</a></li>
@@ -31,27 +28,24 @@
       </ul>
 
       <a href="https://wa.me/919833610808" target="_blank" class="whatsapp-button">
-        <i class="fab fa-whatsapp whatsapp-icon"></i>
+        <i class="fab fa-whatsapp whatsapp-icon" aria-hidden="true"></i>
         <span>+91 9833-610-808</span>
       </a>
 
-      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <button class="hamburger" aria-label="Toggle Menu" onclick="toggleMenu()">☰</button>
     </div>
   </div>
 </header>
 
-<!-- =========================================
-     HERO SECTION
-     Full-width hero image at the top of the page
-========================================= -->
+<!-- HERO SECTION -->
 <section class="hero-section">
-  <!-- Hero image: desktop by default, mobile will swap using CSS -->
-  <img src="images/hero-image.jpg" 
-       alt="RAS Hero Image" 
-       class="hero-img">
+  <picture>
+    <source media="(max-width: 768px)" srcset="images/hero-image.jpg">
+    <img src="images/hero-image.jpg" alt="RAS Hero Image" class="hero-img">
+  </picture>
 </section>
 
-<!-- 4. Divider -->
+<!-- Divider -->
 <div class="container">
   <div class="section-header">
       <div class="line"></div>
@@ -60,7 +54,7 @@
   </div>
 </div>
 
-<!-- 5. Product Section -->
+<!-- Product Section -->
 <section class="container products">
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
@@ -68,28 +62,24 @@
         </div>
         <p>250 ml Tangy Lemon with a Hint of Spice</p>
     </a>
-
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-2.jpg" alt="250ml Can Coco 100% Coconut Water Matcha Flavour">
         </div>
         <p>250 ml Desi Lemon Sharbat Style</p>
     </a>
-
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-3.jpg" alt="250ml Can Coco 100% Coconut Water Matcha Flavour">
         </div>
         <p>250 ml Rich &amp; Velvety Mango Delight</p>
     </a>
-
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-2.jpg" alt="250ml Can Coco 100% Coconut Water Matcha Flavour">
         </div>
         <p>250 ml Zesty Lemon &amp; Ginger Blend</p>
     </a>
-
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-1.jpg" alt="250ml Can Coco 100% Coconut Water Matcha Flavour">
@@ -98,10 +88,10 @@
     </a>
 </section>
 
-<!-- CAN JUICE RANGE BANNER SECTION (FULL IMAGE) -->
-<section class="can-range-banner">
+<!-- CAN JUICE RANGE BANNER SECTION -->
+<!-- <section class="can-range-banner">
   <img src="images/can-banner.jpg" alt="RAS Can Juice Range Banner" class="can-banner-img">
-</section>
+</section> -->
 
 <!-- Sailbrew Section -->
 <div class="container">
@@ -113,34 +103,30 @@
 </div>
 
 <section class="container products">
-        <a href="javascript:void(0)" class="product-box">
+    <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-1.jpg" alt="250ml Sailbrew Product 5">
         </div>
         <p>250ml Sailbrew Product 5</p>
     </a>
-
-        <a href="javascript:void(0)" class="product-box">
+    <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-2.jpg" alt="250ml Sailbrew Product 5">
         </div>
         <p>250ml Sailbrew Product 5</p>
     </a>
-
-        <a href="javascript:void(0)" class="product-box">
+    <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-3.jpg" alt="250ml Sailbrew Product 5">
         </div>
         <p>250ml Sailbrew Product 5</p>
     </a>
-
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-2.jpg" alt="250ml Sailbrew Product 4">
         </div>
         <p>250ml Sailbrew Product 4</p>
     </a>
-
     <a href="javascript:void(0)" class="product-box">
         <div class="image">
             <img src="images/bottle-1.jpg" alt="250ml Sailbrew Product 5">
@@ -149,7 +135,7 @@
     </a>
 </section>
 
-<!-- ✅ WHY CHOOSE US SECTION -->
+<!-- WHY CHOOSE US SECTION -->
 <section class="why-choose-us">
   <div class="container">
     <h2 class="why-title">WHY CHOOSE US</h2>
@@ -190,31 +176,21 @@
   </div>
 </section>
 
-<!-- ✅ END WHY CHOOSE US SECTION -->
-
 <!-- Footer -->
 <footer class="footer">
     <div class="footer-content">
-
-        <!-- Address -->
         <p class="address">
             KUMUD SAMPANN PVT. LTD., Sumangal Veena, B. R. Rd. Mulund West, Mumbai: 400080, Maharashtra, India
         </p>
-
-        <!-- Contact Info -->
         <p class="contact-info">
             <a href="tel:+919833610808" id="phone">+91 9833-610-808</a> |
             <a href="mailto:info@ksampann.in" id="email">info@ksampann.in</a> |
             <a href="https://www.ksampann.in" id="website" target="_blank">www.ksampann.in</a>
         </p>
-
-        <!-- FSSAI -->
         <div class="fssai">
             <img src="images/fssai-logo.png" alt="FSSAI Logo" class="fssai-logo">
             <p class="fssai-lic">Lic. No: 12345678901234</p>
         </div>
-
-        <!-- Footer Bottom -->
         <div class="footer-bottom">
             <a href="#">About Us</a>
             <span class="separator">|</span>

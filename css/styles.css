@@ -1,11 +1,11 @@
-/* Reset & Box-Sizing */
+/* ==============================
+   RESET & BOX-SIZING
+============================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
-/** {border: 1px solid red}*/
 
 body, html {
   width: 100%;
@@ -16,7 +16,9 @@ body, html {
   color: #2d2a6e;
 }
 
-/* Top Header */
+/* ==============================
+   TOP HEADER
+============================== */
 .top-header {
   width: 100%;
   text-align: center;
@@ -26,7 +28,9 @@ body, html {
   color: #ffffff;
 }
 
-/* Main Header */
+/* ==============================
+   MAIN HEADER & NAVBAR
+============================== */
 .main-header {
   background-color: #ffffff;
   box-shadow: 0 2px 5px rgba(0,0,0,0.05);
@@ -39,7 +43,7 @@ body, html {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
+  padding: 0px 20px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -62,7 +66,7 @@ body, html {
   }
 }
 
-/* Navigation */
+/* Navigation links */
 .nav-links {
   display: flex;
   gap: 20px;
@@ -81,9 +85,12 @@ body, html {
 
 .nav-links a:hover {
   color: #96ae00;
+  font-weight: 500;
 }
 
-/* WhatsApp Button */
+/* ==============================
+   WHATSAPP BUTTON
+============================== */
 .whatsapp-button {
   display: flex;
   align-items: center;
@@ -116,58 +123,64 @@ body, html {
   color: #96ae00;
 }
 
-/* =============================
-   Hide WhatsApp Button on Mobile
-============================= */
+/* Hide WhatsApp Button on Mobile */
 @media (max-width: 768px) {
   .whatsapp-button {
     display: none !important;
   }
 }
 
-
 /* Hamburger Menu */
 .hamburger {
   display: none;
   font-size: 26px;
   cursor: pointer;
+  background: none;
+  border: none;
 }
 
 /* Container */
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 20px;
+  padding: 15px 20px;
 }
 
-/* =========================================
-   HERO SECTION STYLING
-========================================= */
+/* ==============================
+   HERO SECTION
+============================== */
 .hero-section {
-  width: 100%;        /* full width of the viewport */
-  overflow: hidden;   /* hides any overflowing part of the image */
+  width: 100%;
+  overflow: hidden;
 }
 
-/* Hero image styling */
 .hero-img {
-  width: 100%;        /* make the image responsive */
-  height: auto;       /* maintain aspect ratio */
-  display: block;     /* remove inline spacing */
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* =========================================
-   MOBILE HERO IMAGE
-   Swap image for smaller screens
-========================================= */
+/* ===================================
+   HERO IMAGE FIX FOR MOBILE
+=================================== */
 @media (max-width: 768px) {
-  .hero-img {
-    /* Use a mobile-optimized hero image */
-    content: url('images/hero-mobile.jpg');
+  .hero-section img.hero-img {
+    display: block;           /* make sure image is visible */
+    width: 100%;              /* responsive width */
+    height: auto;             /* keep aspect ratio */
+  }
+
+  .hero-section picture,
+  .hero-section {
+    display: block;
+    overflow: visible;        /* prevent cropping */
   }
 }
 
 
-/* Section Header / Divider */
+/* ==============================
+   SECTION HEADER / DIVIDER
+============================== */
 .section-header {
   display: flex;
   align-items: center;
@@ -198,124 +211,126 @@ body, html {
   .section-header h2 { font-size: 18px; }
 }
 
-/* =============================
-   Products Grid Layout
-============================= */
+/* ==============================
+   PRODUCTS GRID — FIXED (copy & replace)
+============================== */
 .products {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  gap: 12px;
+  align-items: start;
 }
 
-/* =============================
-   Product Box Container
-============================= */
-.product-box {
-    background: #fff;
-    border: 2px solid transparent; /* reserve space for hover border */
-    border-radius: 10px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    text-align: center;
-    max-width: 240px;
-    margin: 0 auto;
-}
-
-.product-box:hover {
-    border-color: #dcdcdc; /* only color changes, size stays same */
-    transform: translateY(-5px);
-}
-
-/* =============================
-   Image Area
-============================= */
-.product-box .image {
+/* Make the product anchor behave like a block-level card that fills the cell */
+.products .product-box {
+  display: block;            /* IMPORTANT: anchor becomes block to accept width/height */
+  width: 100%;               /* fill the grid cell */
+  box-sizing: border-box;
   background: #fff;
-  /*padding: 0px;*/
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  z-index: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.product-box img {
+/* Image wrapper / image */
+.products .product-box .image {
+  display: block;
+  width: 100%;
+}
+.products .product-box img {
+  display: block;
   width: 100%;
   height: auto;
   transition: transform 0.3s ease;
-  display: block;
-  vertical-align: middle;
+  pointer-events: none;   /* ensure parent anchor receives pointer events (hover/click) */
+  user-select: none;
 }
 
-/* =============================
-   Text Area
-============================= */
-.product-box p {
+/* Text area */
+.products .product-box p {
   padding: 12px 10px;
   margin: 0;
   font-size: 15px;
   color: #666;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, background 0.3s ease;
   background: #f9f9f9;
 }
 
-/* =============================
-   Hover Effects
-============================= */
-.product-box:hover {
-  border-color: #ddd;
-  border: 2px solid #dcdcdc;
+/* Hover/focus effects (still work because hover is on parent) */
+.products .product-box:hover,
+.products .product-box:focus {
   transform: translateY(-5px);
+  border-color: #dcdcdc;
+  z-index: 2;
 }
-
-.product-box:hover img {
+.products .product-box:hover img {
   transform: scale(1.03);
 }
-
-.product-box:hover p {
+.products .product-box:hover p {
   background: #dcdcdc;
   color: #333;
   text-decoration: underline;
 }
 
-
-@media (max-width: 1199px) {
-  .products { grid-template-columns: repeat(2, 1fr); }
+/* remove default focus outline but keep an accessible focus style if you want */
+.products .product-box:focus {
+  outline: none;
+  /* Optionally add a visible focus style if keyboard users matter:
+     box-shadow: 0 0 0 3px rgba(150,174,0,0.18); */
 }
 
+/* Responsive breakpoints */
+/* Desktop > large: 5 columns (default) */
+
+/* Desktop-laptop -> 3 columns (tablet/medium) */
+@media (max-width: 992px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Small screens -> 2 columns */
 @media (max-width: 767px) {
-  .products { grid-template-columns: repeat(2, 1fr); }
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* =========================================
-   CAN JUICE RANGE BANNER SECTION (FULL IMAGE)
-========================================= */
+
+
+/* ==============================
+   CAN JUICE RANGE BANNER
+============================== */
 .can-range-banner {
   width: 100%;
   text-align: center;
   margin-top: 40px;
-  overflow: hidden; /* ensures clean edges */
+  overflow: hidden;
 }
 
-/* Make the banner image responsive */
 .can-banner-img {
   width: 100%;
   height: auto;
   display: block;
 }
 
-/* Mobile version */
-@media (max-width: 768px) {
-  .can-banner-img {
-    content: url('../images/can-MB-banner.jpg'); /* mobile-specific image */
-  }
-}
-
 /* ==============================
    WHY CHOOSE US SECTION
 ============================== */
 .why-choose-us {
+  /* Background: image + fallback color */
   background: url('../images/why-C-desk-bg.jpg') top center / contain no-repeat, #95D6F4;
-  background-color: #95D6F4; /* fallback color */
-  background-repeat: no-repeat;
-  background-position: bottom center;
+  background-color: #95D6F4; /* fallback */
   text-align: center;
-  padding: 20px 20px;
+  background-size: contain;
+    background-position: right bottom;
+  padding: 80px 20px;
   margin-top: 40px;
 }
 
@@ -347,7 +362,6 @@ body, html {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  /*background-color: #96ae00;*/
   display: flex;
   align-items: center;
   justify-content: center;
@@ -370,32 +384,32 @@ body, html {
   margin-bottom: 0px;
 }
 
+/* Responsive Why Choose Us */
 @media (max-width: 992px) {
   .why-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 600px) {
-  .why-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px 15px;
-  }
-
-  .why-title { font-size: 22px; }
-  .why-icon { width: 80px; height: 80px; }
-  .why-item p { font-size: 14px; }
 }
 
 @media (max-width: 768px) {
   .why-choose-us {
     background-image: url('../images/Why-C-mbile-BG.jpg');
-    background-size: contain;        /* ensures full image fits */
-    background-position: right bottom; /* bottom-right alignment */
-    background-repeat: no-repeat;    /* prevents repeating */
-    min-height: 300px;               /* ensures section is tall enough */
+    background-size: contain;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    min-height: 300px;
+    padding: 60px 20px;
   }
+
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-title { font-size: 22px; }
+  .why-icon { width: 80px; height: 80px; }
+  .why-item p { font-size: 14px; }
 }
 
-/* Typography */
+
+
+/* ==============================
+   TYPOGRAPHY
+============================== */
 h1 { font-size: 48px; font-weight: 700; margin-bottom: 30px; }
 h2 { font-size: 32px; font-weight: 600; margin-bottom: 25px; }
 h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
@@ -404,9 +418,6 @@ h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
    FOOTER
 ============================== */
 .footer {
-  /*background: url('../images/footer-bg.jpg') center center / cover no-repeat, #E11A2C;
-  background-repeat: no-repeat;
-  background-position: bottom center;*/
   background-color: #00a721;
   color: #fff;
   padding: 40px 20px;
@@ -416,7 +427,7 @@ h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
 
 .footer p,
 .footer a {
-  font-size: 16px !important;
+  font-size: 16px;
   line-height: 1;
 }
 
@@ -492,5 +503,36 @@ h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
 
   .footer-bottom .separator {
     display: none;
+  }
+}
+
+/* ==============================
+   MOBILE HAMBURGER MENU
+============================== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    background-color: #fff;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 180px;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    margin-bottom: 10px;
   }
 }
